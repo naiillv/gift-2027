@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إلى حبيبي.. مع بداية عام 2027</title>
+
+    <!-- وسوم معاينة الرابط عند المشاركة -->
+    <meta property="og:title" content="إلى حبيبي.. مع بداية عام 2027">
+    <meta property="og:description" content="رسالةٌ مختومة لك مع أول لحظة في عامنا الثاني معاً.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Amiri, Aref Ruqaa, Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#070A11',
+                            900: '#0A0E17',
+                            800: '#111827',
+                        },
+                        burgundy: {
+                            900: '#3B101B',
+                            800: '#5E1C2B',
+                            700: '#7A2338',
+                        },
+                        gold: {
+                            100: '#F3E5AB',
+                            300: '#E5CA78',
+                            400: '#D4AF37',
+                            500: '#B8942B',
+                            600: '#8F711E',
+                        },
+                        ivory: '#F8F5F0',
+                    },
+                    fontFamily: {
+                        amiri: ['"Amiri"', 'serif'],
+                        ruqaa: ['"Aref Ruqaa"', 'serif'],
+                        tajawal: ['"Tajawal"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* الأساسيات والخلفية */
+        html {
+            scroll-behavior: smooth;
+            background-color: #070A11;
+            color: #F8F5F0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 20% 15%, rgba(94, 28, 43, 0.28) 0%, transparent 45%),
+                        radial-gradient(circle at 80% 75%, rgba(212, 175, 55, 0.10) 0%, transparent 45%),
+                        linear-gradient(180deg, #070A11 0%, #0A0E17 50%, #090C14 100%);
+            min-height: 100vh;
+        }
+
+        /* طبقة النجوم والغبار الذهبي */
+        #starlight-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* زجاجية فاخرة */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(17, 24, 39, 0.65) 0%, rgba(10, 14, 23, 0.85) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(243, 229, 171, 0.12);
+        }
+
+        /* حركة الأسطوانة (Vinyl) */
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .vinyl-disc {
+            background:
+                repeating-radial-gradient(
+                    circle at center,
+                    #14161d 0px,
+                    #14161d 2px,
+                    #0b0c10 3px,
+                    #0b0c10 5px
+                );
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35), 0 12px 30px rgba(0, 0, 0, 0.7);
+            animation: spinVinyl 14s linear infinite;
+        }
+
+        .vinyl-sheen {
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                rgba(243, 229, 171, 0.08) 40deg,
+                transparent 90deg,
+                transparent 180deg,
+                rgba(243, 229, 171, 0.07) 220deg,
+                transparent 270deg
+            );
+        }
+
+        /* ظهور متدرج ناعم */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(22px);
+            animation: fadeUpAnim 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.15s; }
+        .delay-2 { animation-delay: 0.35s; }
+        .delay-3 { animation-delay: 0.55s; }
+        .delay-4 { animation-delay: 0.75s; }
+
+        @keyframes fadeUpAnim {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* فتح الرسالة بسلاسة */
+        .letter-container {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transform: translateY(24px) scale(0.98);
+            transition: max-height 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.9s ease,
+                        transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .letter-container.open {
+            max-height: 2200px;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* زوايا ذهبية كلاسيكية */
+        .ornament-corner {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-color: rgba(212, 175, 55, 0.55);
+            pointer-events: none;
+        }
+
+        /* خط فاصل ذهبي متدرج */
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.65) 50%, transparent 100%);
+        }
+
+        /* نبض خفيف للزر الرئيسي */
+        .btn-lux {
+            background: linear-gradient(135deg, #5E1C2B 0%, #3B101B 100%);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            box-shadow: 0 10px 28px rgba(94, 28, 43, 0.4), inset 0 1px 0 rgba(243, 229, 171, 0.2);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .btn-lux:hover, .btn-lux:active {
+            transform: translateY(-2px);
+            border-color: #F3E5AB;
+            box-shadow: 0 14px 34px rgba(122, 35, 56, 0.55), 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+    </style>
+</head>
+<body class="text-ivory antialiased selection:bg-burgundy-800 selection:text-gold-100">
+
+    <!-- خلفية الغبار الذهبي والنجوم -->
+    <canvas id="starlight-canvas"></canvas>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="relative z-10 max-w-2xl mx-auto px-5 sm:px-8 py-12 sm:py-20 flex flex-col items-center gap-12 sm:gap-16">
+
+        <!-- 1. قسم الواجهة والافتتاحية -->
+        <section class="w-full text-center flex flex-col items-center pt-4 sm:pt-8">
+            <!-- شارة علوية -->
+            <div class="fade-up inline-flex items-center gap-3 px-5 py-2 rounded-full border border-gold-400/30 bg-navy-900/50 backdrop-blur-md mb-8">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+                <span class="text-xs sm:text-sm tracking-wide text-gold-100/90 font-light">
+                    إلى عامنا الثاني معاً &nbsp;•&nbsp; 2026 — 2027
+                </span>
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+            </div>
+
+            <!-- العنوان الرئيسي -->
+            <h1 class="fade-up delay-1 font-amiri text-3xl sm:text-5xl md:text-[3.4rem] leading-[1.45] sm:leading-[1.4] font-bold text-ivory mb-5 px-2">
+                وابتدأ عامٌ جديد...
+                <span class="block text-gold-100 font-normal mt-2 text-2xl sm:text-4xl md:text-[2.6rem]">
+                    وأنتَ أجملُ ما في أعوامي
+                </span>
+            </h1>
+
+            <p class="fade-up delay-2 font-amiri italic text-base sm:text-lg text-ivory/70 max-w-md mx-auto leading-relaxed mb-10">
+                دخلنا عام ٢٠٢٦ معاً، وها نحن اليوم نخطو أولى خطواتنا نحو ٢٠٢٧... وقلبي يزداد يقيناً أنك المكان الأجمل لكل بداياتي.
+            </p>
+
+            <!-- العدّاد التنازلي -->
+            <div id="countdown-wrapper" class="fade-up delay-3 w-full max-w-md mb-10">
+                <p class="text-[11px] sm:text-xs text-gold-300/80 tracking-widest mb-4">
+                    العد التنازلي لاستقبال عام ٢٠٢٧
+                </p>
+
+                <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4" dir="ltr">
+                    <!-- أيام -->
+                    <div class="glass-card rounded-xl py-3.5 sm:py-4 px-1 flex flex-col items-center">
+                        <span id="days" class="font-amiri text-2xl sm:text-3xl font-bold text-gold-100 tabular-nums">00</span>
+                        <span class="text-[11px] sm:text-xs text-ivory/60 mt-1">يوم</span>
+                    </div>
+                    <!-- ساعات -->
+                    <div class="glass-card rounded-xl py-3.5 sm:py-4 px-1 flex flex-col items-center">
+                        <span id="hours" class="font-amiri text-2xl sm:text-3xl font-bold text-gold-100 tabular-nums">00</span>
+                        <span class="text-[11px] sm:text-xs text-ivory/60 mt-1">ساعة</span>
+                    </div>
+                    <!-- دقائق -->
+                    <div class="glass-card rounded-xl py-3.5 sm:py-4 px-1 flex flex-col items-center">
+                        <span id="minutes" class="font-amiri text-2xl sm:text-3xl font-bold text-gold-100 tabular-nums">00</span>
+                        <span class="text-[11px] sm:text-xs text-ivory/60 mt-1">دقيقة</span>
+                    </div>
+                    <!-- ثواني -->
+                    <div class="glass-card rounded-xl py-3.5 sm:py-4 px-1 flex flex-col items-center">
+                        <span id="seconds" class="font-amiri text-2xl sm:text-3xl font-bold text-gold-100 tabular-nums">00</span>
+                        <span class="text-[11px] sm:text-xs text-ivory/60 mt-1">ثانية</span>
+                    </div>
+                </div>
+
+                <!-- رسالة ترحيبية تظهر عند حلول 2027 -->
+                <div id="new-year-message" class="hidden glass-card rounded-xl py-4 px-6 text-center mt-2">
+                    <p class="font-ruqaa text-xl text-gold-100">كل عام وأنت أجمل أعوامي ✦ 2027</p>
+                </div>
+            </div>
+
+            <!-- زر فتح الرسالة (مقفل زمنياً حتى 2027) -->
+            <div class="fade-up delay-4 flex flex-col items-center gap-3 mt-1 w-full">
+                <button
+                    id="open-letter-btn"
+                    type="button"
+                    disabled
+                    class="btn-lux rounded-full px-7 sm:px-9 py-3.5 text-sm sm:text-base font-medium text-gold-100/90 tracking-wide inline-flex items-center justify-center gap-2.5 whitespace-nowrap max-w-full cursor-not-allowed opacity-90"
+                >
+                    <svg class="w-4 h-4 shrink-0 text-gold-300 transition-transform duration-300" id="envelope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <span id="open-letter-text">الرسالة مغلقة حتى بداية 2027</span>
+                </button>
+                <p id="lock-hint" class="text-xs text-ivory/60 font-amiri tracking-wide text-center">
+                    تُفتح لك مع أول لحظة في عامنا الجديد
+                </p>
+            </div>
+        </section>
+
+        <!-- 2. قسم الرسالة الرومانسية (مختومة قبل 2027 وتظهر كاملة عند الفتح) -->
+        <section id="letter-section" class="w-full scroll-mt-10">
+            <!-- مظهر المظروف المختوم (يظهر قبل منتصف الليل) -->
+            <div id="sealed-envelope" class="relative glass-card rounded-2xl p-8 sm:p-10 text-center overflow-hidden border border-gold-400/25">
+                <div class="ornament-corner top-3.5 right-3.5 border-t border-r rounded-tr-sm"></div>
+                <div class="ornament-corner top-3.5 left-3.5 border-t border-l rounded-tl-sm"></div>
+                <div class="ornament-corner bottom-3.5 right-3.5 border-b border-r rounded-br-sm"></div>
+                <div class="ornament-corner bottom-3.5 left-3.5 border-b border-l rounded-bl-sm"></div>
+
+                <div class="w-14 h-14 mx-auto mb-5 rounded-full bg-gradient-to-br from-burgundy-800 to-burgundy-900 border border-gold-400/60 flex items-center justify-center shadow-[0_0_25px_rgba(94,28,43,0.65)]">
+                    <svg class="w-6 h-6 text-gold-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <p class="font-ruqaa text-xl sm:text-2xl text-gold-100 mb-2">رسالةٌ مختومة للعام الجديد</p>
+                <p class="font-amiri text-sm sm:text-base text-ivory/65 max-w-sm mx-auto leading-relaxed">
+                    كلماتٌ خُبّئت لك بعناية، ستُفتح لك تلقائياً حين تدقّ الساعة الثانية عشرة وتبدأ أول لحظة من عامنا الثاني معاً.
+                </p>
+            </div>
+
+            <div id="letter-container" class="letter-container w-full">
+                <article class="relative glass-card rounded-2xl p-7 sm:p-11 md:p-12 overflow-hidden">
+                    <!-- زوايا زخرفية ذهبية -->
+                    <div class="ornament-corner top-4 right-4 border-t border-r rounded-tr-sm"></div>
+                    <div class="ornament-corner top-4 left-4 border-t border-l rounded-tl-sm"></div>
+                    <div class="ornament-corner bottom-4 right-4 border-b border-r rounded-br-sm"></div>
+                    <div class="ornament-corner bottom-4 left-4 border-b border-l rounded-bl-sm"></div>
+
+                    <!-- إضاءة عنابية ناعمة في زاوية البطاقة -->
+                    <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-burgundy-800/20 blur-3xl pointer-events-none"></div>
+
+                    <!-- ترويسة الرسالة -->
+                    <header class="text-center mb-8">
+                        <span class="text-gold-400/90 text-xs tracking-[0.2em]">رسالةُ بداية العام</span>
+                        <h2 class="font-ruqaa text-2xl sm:text-3xl text-gold-100 mt-3">إليك... في مطلع ٢٠٢٧</h2>
+                        <div class="gold-divider w-28 mx-auto mt-5"></div>
+                    </header>
+
+                    <!-- نص الرسالة -->
+                    <div class="font-amiri text-[1.15rem] sm:text-[1.28rem] leading-[2.15] text-ivory/92 space-y-6 text-right">
+                        <p>
+                            حبيبي،
+                        </p>
+                        <p>
+                            ها هي عقارب الساعة تعلن نهاية عامٍ، وبداية عامٍ جديد... لكنّه بالنسبة لي ليس مجرد تاريخٍ يتغيّر على الجدران، بل هو عامنا الثاني معاً. دخلنا 2026 ويدك بيدي، واليوم نخطو أولى خطواتنا نحو 2027 وأنت لا تزال أجمل ما أهدتني إياه الأيام، وأصدق ما شعرت به في حياتي.
+                        </p>
+                        <p>
+                            مرّت بيننا أيامٌ كثيرة؛ لحظاتٌ ضحكنا فيها من القلب، وأخرى كانت هادئةً تشبه طمأنينة صوتك. في كل يومٍ مرّ خلال العام الماضي، كنت أكتشف فيك سبباً جديداً يجعلني أتمسّك بك أكثر، وأحبّك بطريقةٍ أعمق وأهدأ وأكثر نضجاً. علّمتني أن الحب ليس مجرد كلماتٍ تُقال في لحظة عابرة، بل هو أمانٌ يسكن التفاصيل الصغيرة، ووجودٌ يغني عن الدنيا كلها.
+                        </p>
+                        <p>
+                            اليوم، ومع أول ساعةٍ في 2027، لا أملك أمنيةً أكبر من أن تبقى بجانبي؛ أن نكبر معاً، أن تظلّ ضحكتك هي النغمة التي أحبّ، وأن أكون دائماً المكان الذي ترتاح فيه روحك حين تتعبك الأيام. أعدك في عامنا الجديد أن أظلّ لك السند الذي لا يميل، والقلب الذي يختارك في كل مرةٍ من بين كل شيء.
+                        </p>
+                        <p>
+                            كل عامٍ وأنت حبيبي، كل عامٍ وأنت بدايةُ عامي وأجمل نهاياته. إلى عامٍ جديدٍ يجمعنا على الخير والمودة، وإلى أعوامٍ لا تُعدّ وأنتَ معي.
+                        </p>
+                    </div>
+
+                    <!-- ختام الرسالة -->
+                    <div class="gold-divider w-24 mx-auto my-8"></div>
+                    <footer class="text-center">
+                        <p class="font-ruqaa text-xl sm:text-2xl text-gold-100">
+                            بكل ما في قلبي، لك وحدك.
+                        </p>
+                        <p class="text-xs text-ivory/50 mt-3 tracking-widest">١ يناير ٢٠٢٧</p>
+                    </footer>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. بطاقة الأغنية -->
+        <section class="w-full">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 sm:gap-8 relative overflow-hidden">
+                <!-- توهج خفيف -->
+                <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-gold-400/10 blur-3xl pointer-events-none"></div>
+
+                <!-- أسطوانة فينيل متحركة بـ CSS -->
+                <div class="relative shrink-0 w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center">
+                    <div class="vinyl-disc w-full h-full rounded-full relative overflow-hidden flex items-center justify-center">
+                        <div class="vinyl-sheen absolute inset-0 rounded-full"></div>
+                        <!-- الملصق الداخلي للأسطوانة -->
+                        <div class="relative z-10 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-burgundy-800 to-burgundy-900 border border-gold-400/60 flex items-center justify-center shadow-inner">
+                            <div class="w-2.5 h-2.5 rounded-full bg-navy-950 border border-gold-400/40"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تفاصيل البطاقة والرابط -->
+                <div class="flex-1 text-center sm:text-right flex flex-col items-center sm:items-start">
+                    <span class="text-[11px] text-gold-300/80 tracking-widest mb-1.5">إهداء موسيقي</span>
+                    <h3 class="font-amiri text-2xl sm:text-[1.65rem] text-ivory font-bold leading-snug">
+                        أغنيةٌ تشبه هذه اللحظة
+                    </h3>
+                    <p class="text-xs sm:text-sm text-ivory/65 mt-2 mb-5 leading-relaxed max-w-sm">
+                        أردتُ أن ترافقكَ هذه الأغنيةُ وأنتَ تقرأُ كلماتي، لتبقى ذكرى صوتيةً لدخولنا عامنا الثاني معاً.
+                    </p>
+
+                    <a
+                        href="https://youtu.be/ZpZWKGNl2g8?si=4cc2_RURMpbLLyCR"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-lux inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full text-xs sm:text-sm text-gold-100 font-medium"
+                    >
+                        <svg class="w-3.5 h-3.5 fill-gold-300" viewBox="0 0 24 24">
+                            <polygon points="5,3 19,12 5,21"></polygon>
+                        </svg>
+                        <span>استمع إلى الأغنية</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. التذييل والتاريخ التذكاري -->
+        <footer class="w-full pt-4 pb-8 text-center flex flex-col items-center">
+            <div class="gold-divider w-40 mb-8"></div>
+
+            <div class="inline-flex items-center gap-3 font-amiri text-xl sm:text-2xl tracking-widest text-gold-100/95 mb-4" dir="ltr">
+                <span>2026</span>
+                <span class="text-gold-400 text-base">✦</span>
+                <span>2027</span>
+            </div>
+
+            <p class="font-amiri italic text-sm sm:text-base text-ivory/70">
+                ثاني أعوامنا معاً... وما زال في العمر الكثير لنعيشه سوياً.
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- الجافاسكربت: النجوم الذهبية، العدّاد التنازلي، وفتح الرسالة -->
+    <script>
+        /* --------------------------------------------------
+           1. خلفية النجوم والغبار الذهبي الهادئ (Canvas)
+        -------------------------------------------------- */
+        (function initStarlight() {
+            const canvas = document.getElementById('starlight-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles;
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            function createParticles() {
+                const count = Math.min(Math.floor((width * height) / 14000), 85);
+                particles = [];
+                for (let i = 0; i < count; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        radius: Math.random() * 1.45 + 0.35,
+                        alpha: Math.random() * 0.65 + 0.15,
+                        speedAlpha: (Math.random() * 0.008 + 0.002) * (Math.random() < 0.5 ? 1 : -1),
+                        driftY: Math.random() * 0.12 + 0.03
+                    });
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.alpha += p.speedAlpha;
+                    if (p.alpha <= 0.1 || p.alpha >= 0.85) {
+                        p.speedAlpha *= -1;
+                    }
+                    p.y -= p.driftY;
+                    if (p.y < -5) {
+                        p.y = height + 5;
+                        p.x = Math.random() * width;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(243, 229, 171, ${p.alpha})`;
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', () => {
+                resize();
+                createParticles();
+            });
+
+            resize();
+            createParticles();
+            animate();
+        })();
+
+        /* --------------------------------------------------
+           2. العدّاد التنازلي لدخول عام 2027 (1 يناير 2027)
+        -------------------------------------------------- */
+        (function initCountdown() {
+            const targetDate = new Date('2027-01-01T00:00:00').getTime();
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+            const gridEl = document.getElementById('countdown-grid');
+            const messageEl = document.getElementById('new-year-message');
+
+            function pad(num) {
+                return String(num).padStart(2, '0');
+            }
+
+            function update() {
+                const now = new Date().getTime();
+                const diff = targetDate - now;
+
+                if (diff <= 0) {
+                    gridEl.classList.add('hidden');
+                    messageEl.classList.remove('hidden');
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                daysEl.textContent = pad(days);
+                hoursEl.textContent = pad(hours);
+                minutesEl.textContent = pad(minutes);
+                secondsEl.textContent = pad(seconds);
+            }
+
+            update();
+            setInterval(update, 1000);
+        })();
+
+        /* --------------------------------------------------
+           2. العدّاد التنازلي وفك قفل الرسالة (1 يناير 2027)
+        -------------------------------------------------- */
+        const TARGET_DATE = new Date('2027-01-01T00:00:00').getTime();
+
+        (function initCountdownAndLock() {
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+            const gridEl = document.getElementById('countdown-grid');
+            const messageEl = document.getElementById('new-year-message');
+
+            const btn = document.getElementById('open-letter-btn');
+            const textEl = document.getElementById('open-letter-text');
+            const lockHintEl = document.getElementById('lock-hint');
+            const iconEl = document.getElementById('envelope-icon');
+            const sealedEl = document.getElementById('sealed-envelope');
+            const container = document.getElementById('letter-container');
+            const section = document.getElementById('letter-section');
+
+            let isUnlocked = false;
+            let isOpen = false;
+
+            function pad(num) {
+                return String(num).padStart(2, '0');
+            }
+
+            function unlockLetter() {
+                if (isUnlocked) return;
+                isUnlocked = true;
+
+                gridEl.classList.add('hidden');
+                messageEl.classList.remove('hidden');
+
+                btn.disabled = false;
+                btn.classList.remove('cursor-not-allowed', 'opacity-85', 'text-gold-100/80');
+                btn.classList.add('cursor-pointer', 'text-gold-100', 'shadow-[0_0_28px_rgba(212,175,55,0.35)]');
+                textEl.textContent = 'افتح الرسالة';
+
+                iconEl.innerHTML = '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline>';
+                if (lockHintEl) {
+                    lockHintEl.textContent = 'اضغط لفتح رسالتك';
+                    lockHintEl.classList.add('text-gold-300/80');
+                }
+                if (sealedEl) {
+                    sealedEl.classList.add('hidden');
+                }
+            }
+
+            function update() {
+                const now = new Date().getTime();
+                const diff = TARGET_DATE - now;
+
+                if (diff <= 0) {
+                    unlockLetter();
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                daysEl.textContent = pad(days);
+                hoursEl.textContent = pad(hours);
+                minutesEl.textContent = pad(minutes);
+                secondsEl.textContent = pad(seconds);
+            }
+
+            btn.addEventListener('click', () => {
+                if (!isUnlocked) return;
+                isOpen = !isOpen;
+                if (isOpen) {
+                    container.classList.add('open');
+                    textEl.textContent = 'أغلق الرسالة';
+                    setTimeout(() => {
+                        section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 220);
+                } else {
+                    container.classList.remove('open');
+                    textEl.textContent = 'افتح الرسالة';
+                }
+            });
+
+            update();
+            setInterval(update, 1000);
+        })();
+    </script>
+</body>
+</html>
